@@ -1,0 +1,22 @@
+{
+  "name": "liuguang",
+  "version": "1.0.0",
+  "description": "流光 · 贴边隐藏的桌面日程面板｜日历 + 任务 + 完成度充能条",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "desktop-app",
+    "todo",
+    "calendar",
+    "windows",
+    "productivity"
+  ],
+  "author": "xiaochaotx123",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.4.11"
+  }
+}
