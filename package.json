@@ -4,7 +4,8 @@
   "description": "流光 · 贴边隐藏的桌面日程面板｜日历 + 任务 + 完成度充能条",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
   },
   "keywords": [
     "electron",
@@ -17,6 +18,37 @@
   "author": "xiaochaotx123",
   "license": "MIT",
   "devDependencies": {
-    "electron": "^33.4.11"
+    "electron": "^33.4.11",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.liuguang.planner",
+    "productName": "Liuguang",
+    "copyright": "Copyright © 2026 xiaochaotx123",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "portable": {
+      "artifactName": "Liuguang-${version}-portable.exe"
+    },
+    "electronDist": "node_modules/electron/dist"
   }
 }

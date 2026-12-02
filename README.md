@@ -14,6 +14,14 @@
   <img src="screenshots/04-night.png" width="270" alt="夜航主题">
 </div>
 
+<div align="center">
+
+### [⬇ 下载 Windows 免安装版（76 MB）](https://github.com/xiaochaotx123/liuguang/releases/latest)
+
+双击即用 · 绿色版 · 不需要安装 Node.js
+
+</div>
+
 ---
 
 ## 这是个什么软件
@@ -54,23 +62,36 @@
 
 > 目前仅支持 **Windows**（依赖 Electron 的无边框透明窗口特性）。
 
-### 方式一：直接运行（推荐给普通用户）
+### 方式一：下载免安装版（推荐）
 
-1. 下载本仓库（`Code` → `Download ZIP`，或 `git clone`）
-2. 双击 `scripts\install.bat`，等待依赖安装完成（首次约 100MB）
-3. 双击 `scripts\start.vbs` 启动 —— 启动后**看不到窗口是正常的**，它躲在屏幕右边缘
+1. 打开 [Releases](https://github.com/xiaochaotx123/liuguang/releases/latest)，下载 `Liuguang-1.0.0-portable.exe`
+2. 双击运行 —— 如果 Windows 提示「已保护你的电脑」，点「更多信息 → 仍要运行」
+3. 启动后**看不到窗口是正常的**，它躲在屏幕右边缘。把鼠标推到屏幕最右边停一下试试
 
-> 如果下载 Electron 很慢，可以先设置国内镜像再运行 `install.bat`：
-> ```bat
-> set ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/
-> ```
+绿色版不写注册表、不创建快捷方式，删掉 exe 就是卸载。
 
-### 方式二：命令行
+### 方式二：从源码运行
 
 ```bash
 npm install
 npm start
 ```
+
+也可以双击 `scripts\install.bat` 装依赖，再双击 `scripts\start.vbs` 启动（不弹黑框）。
+
+> 下载 Electron 慢的话，可以先设置国内镜像：
+> ```bat
+> set ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/
+> ```
+
+### 方式三：自己打包 exe
+
+```bash
+npm install
+npm run dist
+```
+
+产物在 `dist\Liuguang-1.0.0-portable.exe`。
 
 ## 使用说明
 
@@ -134,10 +155,11 @@ const HIDE_DELAY = 1600;   // 离开多久收起（毫秒）
 
 ## 已知限制
 
-- 仅支持 Windows
+- 仅支持 Windows x64
 - 面板尺寸固定，不支持拖拽缩放（如需不同尺寸请改 `CARD_W` / `CARD_H`）
 - 目前只贴主显示器的右边缘
 - 需要常驻后台才能贴边，关闭程序后不再弹出
+- 安装包未做代码签名，Windows SmartScreen 和部分杀毒软件可能提示风险；介意的话可以从源码运行
 
 ## License
 
